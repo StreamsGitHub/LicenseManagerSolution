@@ -1,0 +1,16 @@
+﻿@model StreamLicenseManager.Models.ViewModels.EditUserViewModel
+@{
+    ViewData["Title"] = "Edit User";
+    Layout = "_AccountLayout"; 
+}
+<h2>Edit User</h2>
+
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="All"></div>
+
+    <label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email"></span>
+    <br />
+    <button type="submit" class="btn btn-primary w-100" style="background-color: #0069ba;">Save</button>
+</form>

@@ -1,0 +1,129 @@
+﻿@model StreamLicenseManager.Models.ViewModels.StreamsLicenseRecordViewModel
+@* view model *@
+
+@{
+    ViewData["Title"] = "Create";
+}
+<div >
+
+<a asp-action="Index" class="btn btn-secondary">Back </a>
+
+</div>
+<br />
+<h4>New License</h4> 
+<hr />
+<form asp-action="Create">
+    <div class="row">
+        <div class="col-md-4">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="ProductId" class="control-label"></label>
+                <select asp-for="ProductId" class="form-control" asp-items="ViewBag.ProductId">
+                    <option value="">Select Product</option>
+                </select>
+                <span asp-validation-for="ProductId" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <label asp-for="CustomerId" class="control-label"></label>
+                <select asp-for="CustomerId" class="form-control" asp-items="ViewBag.CustomerId">
+                    <option value="">Select Customer</option>
+                </select>
+                <span asp-validation-for="CustomerId" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <label asp-for="Description" class="control-label"></label>
+                <input asp-for="Description" class="form-control" />
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+            <br />
+
+           
+
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="NumberOfAdmins" class="control-label"></label>
+                <input asp-for="NumberOfAdmins" class="form-control text-center" value="0" />
+                <span asp-validation-for="NumberOfAdmins" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <label asp-for="NumberOfUsers" class="control-label"></label>
+                <input asp-for="NumberOfUsers" class="form-control text-center" value="0" />
+                <span asp-validation-for="NumberOfUsers" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <label asp-for="NumberOfParticipants" class="control-label"></label>
+                <input asp-for="NumberOfParticipants" class="form-control text-center" value="0" />
+                <span asp-validation-for="NumberOfParticipants" class="text-danger"></span>
+            </div>
+            <br />
+
+            <br />
+        </div>
+        <div class="col-md-4">
+            <div>
+                <label>License Type</label>
+                <select asp-for="licensetype" class="form-control">
+                @*  <select id="licenseType"  asp-for="licensetype" asp-items="Html.GetEnumSelectList<licensetype>()" class="form-control"> *@
+                    <option value="">Select License Type</option>
+
+                    @foreach (var type in ViewBag.LicenseTypes)
+                    {
+                        <option value="@type.Id">@type.Name</option>
+                    }
+                </select>
+            </div>
+            <div id="extraInputDiv" >
+                @*  <label>Extra License Info</label>  style="display:none;"*@
+               <br />
+               <br/>
+                <input type="number" asp-for="NumberQutaYears" class="form-control" />
+                
+            </div>
+        @*     <br />
+            <br />
+            <div id="expirationInputDiv" style="display:none;">
+                <input type="datetime-local" id="expirationInput" name="expirationDate" class="form-control" readonly />
+            </div> *@
+
+          @*   <div class="form-group">
+                <label asp-for="LicenseCreationDate" class="control-label"></label>
+                <input asp-for="LicenseCreationDate" class="form-control" type="date" />
+                <span asp-validation-for="LicenseCreationDate" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <label asp-for="LicenseExpirationDate" class="control-label"></label>
+                <input asp-for="LicenseExpirationDate" class="form-control" type="date" />
+                <span asp-validation-for="LicenseExpirationDate" class="text-danger"></span>
+            </div> *@
+            <br />     <br />    
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" style="width:100%" />
+               
+            </div>
+        </div>
+    </div>
+</form>
+@* @section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var licenseSelect = document.getElementById("licenseType");
+            var extraDiv = document.getElementById("extraInputDiv");
+
+            licenseSelect.addEventListener("change", function () {
+                if (licenseSelect.value) {
+                    extraDiv.style.display = "block";
+                } else {
+                    extraDiv.style.display = "none";
+                }
+            });
+        });
+    </script>
+}
+ *@

@@ -1,0 +1,107 @@
+﻿@model StreamLicenseManager.Models.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="row">
+    <div class="col-md-4 text-center mb-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h2 class="card-title text-start"> @Model.ActivatedCustomers </h2>
+                        <p class="card-text text-start"> Activated  Customers  </p>
+                        <p class="card-text text-start">
+                            <a asp-action="Index" asp-controller="Customers" class="btn btn-info">See All Customers </a>
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <i class="fa fa-users text-info" style="font-size:48pt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 text-center mb-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h2 class="card-title text-start"> @Model.ActivatedLicenses </h2>
+                        <p class="card-text text-start"> Activated Licenses  </p>
+                        <p class="card-text text-start">
+                            <a asp-action="Index" asp-controller="Licenses" class="btn btn-success">See Activated Licenses </a>
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <i class="fa fa-certificate text-success" style="font-size:48pt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 text-center mb-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h2 class="card-title text-start"> @Model.ExpiredLicenses </h2>
+                        <p class="card-text text-start"> Expired Licenses</p>
+                        <p class="card-text text-start">
+                            <a asp-action="Index" asp-controller="Licenses" class="btn btn-danger">See Expired Licenses </a>
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <i class="fa fa-calendar-times-o text-danger" style="font-size:48pt;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<hr />
+<h3> Inactive licenses </h3>
+<br />
+<div class="row">
+    <div class="col-md-12 text-center mb-4">
+        <table class="table table-striped  table-bordered">
+            <tr>
+                <th> Company Name </th>
+                <th> Contact Name </th>
+                <th>Product</th>
+                <th>Version</th>
+                <th>Product Type</th>
+                <th>   Expiration Date</th>
+                 
+            </tr>
+
+            @foreach (var item in Model.streamsLicenseRecord)
+            {
+                <tr>
+                    <td>@item.Customer.CompanyName</td>
+                    <td>@item.Customer.ContactName</td>
+                    <td>@item.SoftwareProduct.ProductName</td>
+                    <td>@item.SoftwareProduct.Version</td>
+                    <td>@item.SoftwareProduct.ProductType</td>
+                    <td>@item.LicenseExpirationDate.ToString("yyyy-MM-dd")</td>
+                   @*  <td>
+                        @if (item.LicenseStatus == "Active")
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else if (item.LicenseStatus == "Expired")
+                        {
+                            <span class="badge bg-danger">Expired</span>
+                        }
+                        else if (item.LicenseStatus == "Pending")
+                        {
+                            <span class="badge bg-warning">Pending</span>
+                        }
+                    </td> *@
+                </tr>
+            }
+        </table>
+    </div>
+</div>
+

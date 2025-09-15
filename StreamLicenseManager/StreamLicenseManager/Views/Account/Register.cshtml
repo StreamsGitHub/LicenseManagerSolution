@@ -1,0 +1,24 @@
+﻿@model StreamLicenseManager.Models.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+    Layout = "_AccountLayout";
+}
+<h2>Register</h2>
+
+<form asp-action="Register" method="post">
+    <div asp-validation-summary="All"></div>
+
+    <label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email"></span>
+
+    <label asp-for="Password" class="form-label"></label>
+    <input asp-for="Password" type="password" class="form-control" />
+    <span asp-validation-for="Password"></span>
+
+    <label asp-for="ConfirmPassword" class="form-label"></label>
+    <input asp-for="ConfirmPassword" type="password" class="form-control" />
+    <span asp-validation-for="ConfirmPassword"></span>
+
+    <button type="submit" class="btn btn-primary w-100" style="background-color: #0069ba;">Register</button>
+</form>

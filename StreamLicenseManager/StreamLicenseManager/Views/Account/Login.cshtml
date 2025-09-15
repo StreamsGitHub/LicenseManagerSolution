@@ -1,0 +1,26 @@
+﻿@model StreamLicenseManager.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = "_AccountLayout"; 
+}
+
+
+    <form asp-action="Login" method="post">
+        <div asp-validation-summary="All"></div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" type="password" class="form-control" />
+            <span asp-validation-for="Password"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100" style="background-color: #0069ba;">Login</button>
+    </form>
+
+    <a asp-action="ForgotPassword">Forgot Password?</a>
+
+
